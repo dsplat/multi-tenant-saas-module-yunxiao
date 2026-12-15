@@ -40,7 +40,7 @@
                 </el-tag>
               </template>
             </el-table-column>
-            <el-table-column prop="last_checked_at" label="最近检查" width="170" />
+            <el-table-column prop="last_checked_at" label="最近检查" width="170"><template #default="{ row }">{{ displayTime(row.last_checked_at) }}</template></el-table-column>
             <el-table-column prop="last_check_error" label="检查错误" min-width="200" show-overflow-tooltip />
           </el-table>
         </el-tab-pane>
@@ -57,7 +57,7 @@
                 <el-tag :type="projectTagType(row.status)">{{ projectStatusLabel(row.status) }}</el-tag>
               </template>
             </el-table-column>
-            <el-table-column prop="last_synced_at" label="最近同步" width="170" />
+            <el-table-column prop="last_synced_at" label="最近同步" width="170"><template #default="{ row }">{{ displayTime(row.last_synced_at) }}</template></el-table-column>
             <el-table-column label="操作" width="130" fixed="right">
               <template #default="{ row }">
                 <el-button link type="primary" :loading="syncing" @click="syncProject(row)">同步工作项</el-button>
@@ -158,6 +158,7 @@
 </template>
 
 <script setup lang="ts">
+import { displayTime } from '@multi-tenant-saas/ui-core/display-time'
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import {
